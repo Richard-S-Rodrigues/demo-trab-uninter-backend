@@ -6,6 +6,8 @@ import com.example.demo_trab_backend_uninter.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 
 @Service
@@ -19,6 +21,9 @@ public class ClienteService {
 
     @Transactional
     public Cliente criar(Cliente cliente) {
+    	if (cliente.getClienteDesde() == null) {
+            cliente.setClienteDesde(LocalDate.now(ZoneOffset.UTC));
+        }
         return clienteRepository.save(cliente);
     }
 
